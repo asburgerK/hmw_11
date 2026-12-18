@@ -17,6 +17,8 @@ public enum MoneyOperation
     Transfer
 }
 
+
+
 public class BankTransaction
 {
     private readonly DateTime time;
@@ -61,7 +63,9 @@ public class BankAccount : IDisposable
     private int number;
     private double balance;
     private Type accountType;
+   
     private Queue<BankTransaction> transactions = new Queue<BankTransaction>();
+    
     private MoneyOperation type;
 
     private string holder;
@@ -118,6 +122,21 @@ public class BankAccount : IDisposable
         {
             Console.WriteLine("Вы нищий :(");
         }
+
+
+
+    }
+
+    public BankTransaction this[int index]
+    {
+        get
+        {
+            if (index < 0 || index >= transactions.Count)
+            {
+                throw new IndexOutOfRangeException("Invalid transaction index.");
+            }
+            return transactions.ElementAt(index);
+        }
     }
 
     public void Print()
@@ -128,6 +147,11 @@ public class BankAccount : IDisposable
         Console.WriteLine("Account Holder: " + this.Holder);
     }
 
+
+
+       
+        
+  
     public bool Transfer(BankAccount recipient, double amount)
     {
 
@@ -156,6 +180,8 @@ public class BankAccount : IDisposable
         }
         type = MoneyOperation.Transfer;
         transactions.Enqueue(new BankTransaction(amount, type, recipient.Number, this.Number));
+
+
 
         this.balance -= amount;
         recipient.balance += amount;
