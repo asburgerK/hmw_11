@@ -1,7 +1,20 @@
 ﻿using System;
+using System.Reflection;
 
-[]
+[AttributeUsage(AttributeTargets.Class, AllowMultiple = false)]
+public class DeveloperInfoAttribute : Attribute
+{
+    public string DeveloperName { get; }
+    public string Organisation { get; set; }
 
+    public DeveloperInfoAttribute(string developerName)
+    {
+        DeveloperName = developerName;
+    }
+
+}
+
+[DeveloperInfo("Ильшат", Organisation = "КФУ")]
 
 class Building
 {
@@ -110,5 +123,10 @@ public class Program
         Console.WriteLine();
         Building building2 = new Building(10, 30.0, 40, 4);
         building2.ShowInfo();
+
+
+        var attr = typeof(Building).GetCustomAttribute<DeveloperInfoAttribute>();
+        Console.WriteLine(attr?.DeveloperName);
+        Console.WriteLine(attr?.Organisation);
     }
 }
