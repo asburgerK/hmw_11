@@ -98,3 +98,15 @@ class Building
     }
 
 }
+
+public class Program
+{
+    static void Main(string[] args)
+    {
+        Building building1 = new Building(5, 15.5, 20, 2);
+        building1.ShowInfo();
+        Console.WriteLine();
+        Building building2 = new Building(10, 30.0, 40, 4);
+        building2.ShowInfo();
+    }
+}
