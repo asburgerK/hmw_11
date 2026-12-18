@@ -99,6 +99,28 @@ class Building
 
 }
 
+class ManyBuildings
+{
+    private Building[] buildings = new Building[10];
+
+    public Building this[int i]
+    {
+        get => buildings[i];
+        set => buildings[i] = value;
+    }
+     public void ShowAllBuildingsInfo()
+    {
+        foreach (var building in buildings)
+        {
+            if (building != null)
+            {
+                building.ShowInfo();
+                Console.WriteLine();
+            }
+        }
+    }
+}
+
 public class Program
 {
     static void Main(string[] args)
@@ -109,4 +131,8 @@ public class Program
         Building building2 = new Building(10, 30.0, 40, 4);
         building2.ShowInfo();
     }
+
+   
 }
+
+
