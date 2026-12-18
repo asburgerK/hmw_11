@@ -214,21 +214,27 @@ public class Program
         
 
         BankAccount account1 = new BankAccount(1000.0, Type.Checking);
-        account1.DumpToScreen();
+        
         Console.WriteLine();
 
         
         
         BankAccount account2 = new BankAccount(5000.0, Type.Savings);
 
+        
+
         account1.Holder = "Иван Иванов";
         account2.Holder = "Пётр Петров";
-
+        account1.DumpToScreen();
         account2.DumpToScreen();
 
         account1.AddMoney(500.0);
         account1.DumpToScreen();
 
         account2.WithdrawMoney(10000.0);
+
+
+        account1.Dispose();
+        account2.Dispose();
     }
 }
